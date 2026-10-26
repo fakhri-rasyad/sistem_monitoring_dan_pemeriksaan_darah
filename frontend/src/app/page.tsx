@@ -84,7 +84,7 @@ export default function DashboardPage() {
         data={pasienData}
         tableName="Pasien"
         searchColumn="nama"
-        searchPlaceholder="Cari berdasarkan nama pasien"
+        searchPlaceholder="Cari pasien"
         actionLink={"/submission"}
       />
 

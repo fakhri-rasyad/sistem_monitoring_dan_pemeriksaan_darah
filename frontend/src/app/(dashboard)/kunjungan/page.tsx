@@ -80,7 +80,7 @@ export default function KunjunganPage() {
         columns={KunjunganColumns(handleDelete)}
         data={kunjunganData}
         searchColumn="pasien_nama"
-        searchPlaceholder="Cari pasien"
+        searchPlaceholder="Cari berdasarkan pasien"
         tableName="Daftar Kunjungan"
         actionLink={null}
       />
