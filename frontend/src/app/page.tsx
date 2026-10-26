@@ -83,6 +83,8 @@ export default function DashboardPage() {
         columns={PasienColumns(handleDelete)}
         data={pasienData}
         tableName="Pasien"
+        searchColumn="nama"
+        searchPlaceholder="Cari berdasarkan nama pasien"
         actionLink={"/submission"}
       />
 

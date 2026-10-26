@@ -9,6 +9,7 @@ export const KunjunganColumns = (
   onDelete: (publicId: string) => void,
 ): ColumnDef<KunjunganData>[] => [
   {
+    id: "pasien_nama",
     accessorKey: "pasien.nama",
     header: "Nama",
   },

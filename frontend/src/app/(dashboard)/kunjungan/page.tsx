@@ -79,6 +79,8 @@ export default function KunjunganPage() {
       <DataTables
         columns={KunjunganColumns(handleDelete)}
         data={kunjunganData}
+        searchColumn="pasien_nama"
+        searchPlaceholder="Cari pasien"
         tableName="Daftar Kunjungan"
         actionLink={null}
       />
