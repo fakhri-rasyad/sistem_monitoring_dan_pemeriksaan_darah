@@ -20,6 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { formatLabValue } from "@/features/submission/utils/lab_value_formatter";
 import { getKunjunganDetail } from "@/services/kunjungan";
 import { KunjunganData } from "@/services/pasien";
 import formatDate from "@/utils/date";
@@ -171,7 +172,7 @@ export default function KunjunganDetail({
                     <TableRow key={lab.public_id}>
                       <TableCell>{lab.parameter.nama}</TableCell>
 
-                      <TableCell>{lab.nilai}</TableCell>
+                      <TableCell>{formatLabValue(lab.nilai)}</TableCell>
 
                       <TableCell>{lab.parameter.satuan}</TableCell>
                     </TableRow>

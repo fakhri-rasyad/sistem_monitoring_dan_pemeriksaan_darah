@@ -38,11 +38,14 @@ import {
 
 import { Microscope, Trash2 } from "lucide-react";
 import { ParameterResponse } from "../types/api";
-import { getPPDH } from "@/services/ppdh";
+import { AddPPDH, getPPDH } from "@/services/ppdh";
 import { PemeriksaanFormValues } from "../schema/pemeriksaan_form_schema";
 import { KunjunganFormValue } from "../schema/kunjungan_form_schema";
 import { SectionCard } from "@/components/shared/section_card";
 import { KunjunganUpdateValue } from "../schema/kunjungan_update_schema";
+import { formatLabValue } from "../utils/lab_value_formatter";
+import { toast } from "sonner";
+import { AddItemsDialog } from "./add_items_dialog";
 
 // interface Props {
 //   form: UseFormReturn<KunjunganFormValue>;
@@ -68,6 +71,8 @@ export default function DataLabSection() {
   );
   const [nilai, setNilai] = useState("");
 
+  const [dialogOpen, setDialogOpen] = useState(false);
+
   useEffect(() => {
     async function load() {
       const res = await getPPDH();
@@ -78,7 +83,10 @@ export default function DataLabSection() {
   }, []);
 
   function handleAdd() {
-    if (!selectedParameter) return;
+    if (!selectedParameter) {
+      toast.error("Parameter perlu dipilih terlebih dahulu");
+      return;
+    }
 
     append({
       parameter_public_id: selectedParameter,
@@ -89,16 +97,37 @@ export default function DataLabSection() {
     setNilai("");
   }
 
+  function handleParameterSuccess(data: ParameterResponse) {
+    setParameters((current) => {
+      const exists = current.some((item) => item.public_id === data.public_id);
+
+      return exists ? current : [...current, data];
+    });
+
+    setSelectedParameter(data.public_id);
+  }
+
   return (
     <SectionCard
       id="data_laboratorium"
       title="Data Laboratorium"
       description="Tambahkan hasil pemeriksaan laboratorium pasien"
       icon={Microscope}
+      action={
+        <Button
+          className={"w-auto"}
+          type="button"
+          variant="outline"
+          onClick={() => setDialogOpen(true)}
+        >
+          <p className="hidden md:block">Tambah baru</p>
+          <p className="block md:hidden">+</p>
+        </Button>
+      }
     >
       <div className="grid grid-cols-[2fr_1fr_auto] gap-3">
         <Select value={selectedParameter} onValueChange={setSelectedParameter}>
-          <SelectTrigger>
+          <SelectTrigger className={"w-full"}>
             <SelectValue placeholder="Pilih Parameter">
               {
                 parameters.find((item) => item.public_id == selectedParameter)
@@ -157,7 +186,7 @@ export default function DataLabSection() {
               <TableRow key={field.id}>
                 <TableCell>{parameter?.nama ?? "-"}</TableCell>
 
-                <TableCell>{field.nilai}</TableCell>
+                <TableCell>{`${formatLabValue(field.nilai)}  ${parameter?.satuan}`}</TableCell>
 
                 <TableCell>
                   <Button
@@ -174,6 +203,13 @@ export default function DataLabSection() {
           })}
         </TableBody>
       </Table>
+      <AddItemsDialog
+        nama_data="parameter pemeriksaan darah"
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        addEndpoint={AddPPDH}
+        onSuccess={handleParameterSuccess}
+      />
     </SectionCard>
     // <Card>
     //   <CardHeader>
