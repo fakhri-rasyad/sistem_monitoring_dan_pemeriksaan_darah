@@ -141,6 +141,13 @@ func (s *SubmitServiceImpl) UpdateKomposisiButuh(tx *gorm.DB, komposisiPubID uui
 	kompos.AirTubuh = update.AirTubuh
 	kompos.IndeksMassaTubh = update.IndeksMassaTubh
 
+	kompos.VisceralFatRating = update.VisceralFatRating
+	kompos.FatPercentageLowerLimit = update.FatPercentageLowerLimit
+	kompos.FatPercentageUpperLimit = update.FatPercentageUpperLimit
+
+	kompos.FatMassLowerLimit = update.FatMassLowerLimit
+	kompos.FatMassUpperLimit = update.FatMassUpperLimit
+
 	if err := s.kompTubRepo.Update(tx, kompos); err != nil {
 		return err
 	}
@@ -477,6 +484,14 @@ func (s *SubmitServiceImpl) resolveKomposisiTubuh(tx *gorm.DB, kunjunganID int, 
 
 		AirTubuh:        ref.AirTubuh,
 		IndeksMassaTubh: ref.IndeksMassaTubh,
+
+		VisceralFatRating: ref.VisceralFatRating,
+
+		FatPercentageLowerLimit: ref.FatPercentageLowerLimit,
+		FatPercentageUpperLimit: ref.FatPercentageUpperLimit,
+
+		FatMassLowerLimit: ref.FatMassLowerLimit,
+		FatMassUpperLimit: ref.FatMassUpperLimit,
 
 		KunjunganID: kunjunganID,
 	}

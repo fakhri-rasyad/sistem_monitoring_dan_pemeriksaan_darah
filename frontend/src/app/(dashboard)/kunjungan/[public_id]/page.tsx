@@ -11,6 +11,7 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Table,
@@ -25,6 +26,7 @@ import { getKunjunganDetail } from "@/services/kunjungan";
 import { KunjunganData } from "@/services/pasien";
 import formatDate from "@/utils/date";
 import {
+  ArrowUpDown,
   CirclePercent,
   HeartPulse,
   Pencil,
@@ -135,16 +137,29 @@ export default function KunjunganDetail({
                 />
 
                 <Info
-                  label="Massa Lemak"
-                  value={`${kunjungan.komposisi_tubuh.massa_lemak} Kg`}
-                />
-
-                <Info
                   label="Massa Tulang"
                   value={`${kunjungan.komposisi_tubuh.massa_tulang} Kg`}
                 />
               </div>
+              <Separator className={"mt-2 mb-2"} />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <Info
+                  label="Massa Lemak"
+                  value={`${kunjungan.komposisi_tubuh.massa_lemak} Kg`}
+                />
+                <Info
+                  label="Desirable Range Persentase Lemak"
+                  value={`${kunjungan.komposisi_tubuh.fat_percentage_lower_limit} - ${kunjungan.komposisi_tubuh.fat_percentage_upper_limit} %`}
+                />
+                <Info
+                  label="Desirable Range Massa Lemak"
+                  value={`${kunjungan.komposisi_tubuh.fat_mass_lower_limit} - ${kunjungan.komposisi_tubuh.fat_mass_upper_limit} Kg`}
+                />
+              </div>
             </SectionCard>
+            {/* <SectionCard title="Desirable Range" icon={ArrowUpDown}>
+
+            </SectionCard> */}
           </div>
           <SectionCard
             id="data_laboratorium"

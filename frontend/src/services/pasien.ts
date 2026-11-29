@@ -130,6 +130,14 @@ export interface KomposisiTubuhData {
   massa_tulang: number;
   air_tubuh: number;
   indeks_massa_tubuh: number;
+
+  visceral_fat_rating: number;
+
+  fat_percentage_lower_limit: number;
+  fat_percentage_upper_limit: number;
+
+  fat_mass_lower_limit: number;
+  fat_mass_upper_limit: number;
 }
 
 export interface PemeriksaanData {

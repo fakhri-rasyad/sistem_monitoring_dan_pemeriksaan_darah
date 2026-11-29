@@ -47,6 +47,14 @@ export default function EditKunjunganPage() {
       massa_lemak: 0,
       massa_otot: 0,
       massa_tulang: 0,
+
+      visceral_fat_rating: 0,
+
+      fat_percentage_lower_limit: 0,
+      fat_percentage_upper_limit: 0,
+
+      fat_mass_lower_limit: 0,
+      fat_mass_upper_limit: 0,
     },
 
     data_labs: [],
@@ -91,6 +99,13 @@ export default function EditKunjunganPage() {
             massa_lemak: Data.komposisi_tubuh.massa_lemak,
             massa_otot: Data.komposisi_tubuh.massa_otot,
             massa_tulang: Data.komposisi_tubuh.massa_tulang,
+            visceral_fat_rating: Data.komposisi_tubuh.visceral_fat_rating,
+            fat_percentage_lower_limit:
+              Data.komposisi_tubuh.fat_percentage_lower_limit,
+            fat_percentage_upper_limit:
+              Data.komposisi_tubuh.fat_percentage_upper_limit,
+            fat_mass_lower_limit: Data.komposisi_tubuh.fat_mass_lower_limit,
+            fat_mass_upper_limit: Data.komposisi_tubuh.fat_mass_upper_limit,
           },
           data_labs: Data.data_lab.map((item) => ({
             parameter_public_id: item.parameter.public_id,

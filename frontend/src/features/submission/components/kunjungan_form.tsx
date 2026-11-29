@@ -46,6 +46,11 @@ export default function KunjunganForm({
       massa_lemak: 0,
       massa_otot: 0,
       massa_tulang: 0,
+      visceral_fat_rating: 0,
+      fat_percentage_lower_limit: 0,
+      fat_percentage_upper_limit: 0,
+      fat_mass_lower_limit: 0,
+      fat_mass_upper_limit: 0,
     },
 
     data_labs: [],

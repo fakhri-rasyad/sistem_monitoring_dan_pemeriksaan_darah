@@ -6,21 +6,29 @@ import (
 )
 
 func ToKomposisiTubuh(model *models.KomposisiTubuh) *dto.KomposisiTubuh {
-  dto :=  &dto.KomposisiTubuh{
-    Berat: model.Berat,
-    Tinggi: model.Tinggi,
+	dto := &dto.KomposisiTubuh{
+		Berat:  model.Berat,
+		Tinggi: model.Tinggi,
 
-    MassaLemak: model.MassaLemak,
-    MassaOtot: model.MassaOtot,
-    MassaTulang: model.MassaTulang,
+		MassaLemak:  model.MassaLemak,
+		MassaOtot:   model.MassaOtot,
+		MassaTulang: model.MassaTulang,
 
-    AirTubuh: model.AirTubuh,
-    IndeksMassaTubh: model.IndeksMassaTubh,
-  }
+		AirTubuh:        model.AirTubuh,
+		IndeksMassaTubh: model.IndeksMassaTubh,
 
-  if dtoBase := Map(&model.ModelBase, ToNewDTOBase); dtoBase != nil {
-    dto.DTOBase = *dtoBase
-  }
+		VisceralFatRating: model.VisceralFatRating,
 
-  return dto
+		FatPercentageLowerLimit: model.FatPercentageLowerLimit,
+		FatPercentageUpperLimit: model.FatPercentageUpperLimit,
+
+		FatMassLowerLimit: model.FatMassLowerLimit,
+		FatMassUpperLimit: model.FatMassUpperLimit,
+	}
+
+	if dtoBase := Map(&model.ModelBase, ToNewDTOBase); dtoBase != nil {
+		dto.DTOBase = *dtoBase
+	}
+
+	return dto
 }
